@@ -1,0 +1,55 @@
+@page
+@model CourierService.Pages.Admin.CreateShipmentModel
+@{
+    ViewData["Title"] = "Create Shipment";
+}
+
+<div class="card">
+    <h1>Create Shipment</h1>
+    <form method="post">
+        <div class="grid">
+            <div style="grid-column: span 6;">
+                <label>Recipient Name</label>
+                <input asp-for="Input.RecipientName" />
+                <span asp-validation-for="Input.RecipientName"></span>
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Recipient Email</label>
+                <input asp-for="Input.RecipientEmail" />
+                <span asp-validation-for="Input.RecipientEmail"></span>
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Origin</label>
+                <input asp-for="Input.Origin" />
+                <span asp-validation-for="Input.Origin"></span>
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Destination</label>
+                <input asp-for="Input.Destination" />
+                <span asp-validation-for="Input.Destination"></span>
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Admin Key</label>
+                <input asp-for="Input.AdminKey" placeholder="appsettings.json -> Admin:AdminKey" />
+                <span asp-validation-for="Input.AdminKey"></span>
+            </div>
+        </div>
+        <div style="margin-top:1rem;">
+            <button type="submit">Create</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.GeneratedTracking))
+    {
+        <p class="success" style="margin-top:1rem;">
+            Shipment created! Tracking Number:
+            <strong>@Model.GeneratedTracking</strong>
+        </p>
+        
+        <p></p>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

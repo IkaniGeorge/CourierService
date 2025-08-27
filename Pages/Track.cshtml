@@ -1,0 +1,51 @@
+@page
+@model CourierService.Pages.TrackModel
+@{
+    ViewData["Title"] = "Track Shipment";
+}
+
+<div class="card">
+    <h1>Track Shipment</h1>
+    <form method="get">
+        <label for="t">Tracking Number</label>
+        <input id="t" name="trackingNumber" value="@Model.TrackingNumber" placeholder="Enter tracking number (e.g., TRK12345678)" />
+        <div style="margin-top:.8rem;">
+            <button type="submit">Search</button>
+        </div>
+    </form>
+</div>
+
+@if (Model.Shipment != null)
+{
+    <div class="card" style="margin-top:1rem;">
+        <h2>Result</h2>
+        <p><strong>Recipient:</strong> @Model.Shipment.RecipientName (@Model.Shipment.RecipientEmail)</p>
+        <p><strong>Route:</strong> @Model.Shipment.Origin &rarr; @Model.Shipment.Destination</p>
+        <p><strong>Current Status:</strong> <span class="badge">@Model.Shipment.CurrentStatus</span></p>
+
+        @if (Model.Events?.Any() == true)
+        {
+            <h3>Timeline</h3>
+            <div class="timeline">
+                @foreach (var e in Model.Events!)
+                {
+                    <div class="item">
+                        <div><strong>@e.Status</strong> @if(!string.IsNullOrWhiteSpace(e.Location)){<span> — @e.Location</span>}</div>
+                        <div class="time">@e.EventTime.ToLocalTime().ToString("f")</div>
+                        @if(!string.IsNullOrWhiteSpace(e.Notes)){<div class="muted">@e.Notes</div>}
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>No events yet.</p>
+        }
+    </div>
+}
+else if (!string.IsNullOrWhiteSpace(Model.TrackingNumber))
+{
+    <div class="card" style="margin-top:1rem;">
+        <p class="error">No shipment found with tracking number "@Model.TrackingNumber".</p>
+    </div>
+}

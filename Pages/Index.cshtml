@@ -1,0 +1,15 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="card">
+    <h1>Welcome to Freight Dynamics Logistics Services</h1>
+    <p>Track parcels in real time and notify customers automatically by email.</p>
+    <div class="row">
+        <a class="btn" asp-page="/Track">Track a Shipment</a>
+        <a class="btn" asp-page="/Admin/CreateShipment">Create Shipment</a>
+        <a class="btn" asp-page="/Admin/UpdateStatus">Post Status Update</a>
+    </div>
+</div>

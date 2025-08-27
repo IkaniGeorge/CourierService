@@ -1,0 +1,48 @@
+@page
+@model CourierService.Pages.Admin.UpdateStatusModel
+@{
+    ViewData["Title"] = "Update Status";
+}
+
+<div class="card">
+    <h1>Post Status Update</h1>
+    <form method="post">
+        <div class="grid">
+            <div style="grid-column: span 6;">
+                <label>Tracking Number</label>
+                <input asp-for="Input.TrackingNumber" />
+                <span asp-validation-for="Input.TrackingNumber"></span>
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Status</label>
+                <input asp-for="Input.Status" placeholder="e.g., Picked Up, In Transit, Out for Delivery, Delivered" />
+                <span asp-validation-for="Input.Status"></span>
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Location</label>
+                <input asp-for="Input.Location" />
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Notes</label>
+                <input asp-for="Input.Notes" />
+            </div>
+            <div style="grid-column: span 6;">
+                <label>Admin Key</label>
+                <input asp-for="Input.AdminKey" />
+                <span asp-validation-for="Input.AdminKey"></span>
+            </div>
+        </div>
+        <div style="margin-top:1rem;">
+            <button type="submit">Post Update</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <p class="success" style="margin-top:1rem;">@Model.Message</p>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
